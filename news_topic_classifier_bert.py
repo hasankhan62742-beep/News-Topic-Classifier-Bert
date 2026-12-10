@@ -264,7 +264,7 @@ from pyngrok import ngrok
 ngrok.kill()
 time.sleep(2)
 
-ngrok.set_auth_token("3DM3breo3KG3xHyTqsKH545QYEg_66STZ89XC6j7fNjz2eRKQ")  # Apna token paste karo
+ngrok.set_auth_token(os.environ.get("NGROK_AUTH_TOKEN", ""))  # Set NGROK_AUTH_TOKEN via environment  # Apna token paste karo
 
 subprocess.Popen(["python", "-m", "streamlit", "run", "bert_app.py",
                   "--server.port=8503"])
